@@ -1,0 +1,32 @@
+# Secrets / local config
+.env
+*.env
+atlas_config.json
+atlas_history.json
+mail_account.json
+**/android/key.properties
+*.jks
+*.keystore
+
+# Build artifacts
+/desktop/dist/
+/desktop/target/
+/mobile/build/
+/mobile/.dart_tool/
+/mobile/.gradle/
+/mobile/android/.gradle/
+/mobile/android/local.properties
+/server/__pycache__/
+*.pyc
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# More secrets
+mobile/lib/secrets.dart
+mobile/keystore/
+server/main.py.bak*
+server/main.py.new*

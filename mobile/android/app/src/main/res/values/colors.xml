@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="atlas_bg">#04060B</color>
+    <color name="atlas_bg_deep">#020307</color>
+    <color name="atlas_cyan">#3EF2FF</color>
+</resources>

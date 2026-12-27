@@ -1,0 +1,15 @@
+[package]
+name = "atlas-setup"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+eframe = { version = "0.30", default-features = false, features = ["glow", "default_fonts"] }
+egui = "0.30"
+rfd = "0.15"
+zip = { version = "2.2", default-features = false, features = ["deflate"] }
+
+[profile.release]
+opt-level = 2
+lto = "thin"
+strip = true

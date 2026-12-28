@@ -374,7 +374,59 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
       ),
     );
     if (result != true || !mounted) return;
-    final path = await downloadApk(info);
+    final progress = ValueNotifier<double>(0);
+    final progressText = ValueNotifier<String>('Подготовка...');
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => PopScope(
+        canPop: false,
+        child: AlertDialog(
+          backgroundColor: AtlasColors.surface,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(26),
+            side: BorderSide(color: AtlasColors.line),
+          ),
+          title: Text('Обновление', style: AtlasText.title),
+          content: ValueListenableBuilder<String>(
+            valueListenable: progressText,
+            builder: (context, text, _) => Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(text, style: AtlasText.bodySoft),
+                const SizedBox(height: 14),
+                ValueListenableBuilder<double>(
+                  valueListenable: progress,
+                  builder: (context, v, _) => LinearProgressIndicator(
+                    value: v > 0 && v <= 1 ? v : null,
+                    backgroundColor: AtlasColors.line,
+                    color: AtlasColors.cyan,
+                    minHeight: 6,
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    String? path;
+    try {
+      path = await downloadApk(info, onProgress: (received, total) {
+        if (total > 0) {
+          progress.value = received / total;
+          final mbR = (received / 1048576).toStringAsFixed(1);
+          final mbT = (total / 1048576).toStringAsFixed(1);
+          progressText.value = 'Скачивание $mbR / $mbT МБ';
+        } else {
+          progressText.value = 'Скачивание ${(received / 1048576).toStringAsFixed(1)} МБ';
+        }
+      });
+    } finally {
+      if (mounted) Navigator.of(context, rootNavigator: true).pop();
+    }
     if (!mounted) return;
     if (path == null) {
       _snack('Не удалось скачать или проверить APK');
@@ -386,8 +438,6 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
       _snack('Установка не удалась: $e');
       return;
     }
-    if (!mounted) return;
-    _snack('Обновление установлено. Перезагрузите приложение для новых изменений.');
   }
 
   void _stop() {

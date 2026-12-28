@@ -1,7 +1,7 @@
 ﻿name: assistant
 description: "Atlas вЂ” Р»РѕРєР°Р»СЊРЅС‹Р№ РР-Р°СЃСЃРёСЃС‚РµРЅС‚. РљР»РёРµРЅС‚ РґР»СЏ Android."
 publish_to: "none"
-version: 1.5.1+6
+version: 1.5.2+7
 
 environment:
   sdk: ">=3.9.0 <4.0.0"

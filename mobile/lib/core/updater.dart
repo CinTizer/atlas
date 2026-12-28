@@ -33,12 +33,22 @@ Future<UpdateInfo?> checkForUpdate(AtlasApi api, String currentVersion) async {
   }
 }
 
-/// Скачивает APK по ссылке из UpdateInfo, проверяет размер и sha256,
-/// сохраняет во временный файл. Возвращает путь к APK или null.
-Future<String?> downloadApk(UpdateInfo info) async {
+typedef DownloadProgress = void Function(int received, int total);
+
+/// Скачивает APK в файл (streaming), проверяет размер и sha256.
+/// [onProgress] получает (получено байт, всего байт).
+Future<String?> downloadApk(
+  UpdateInfo info, {
+  DownloadProgress? onProgress,
+}) async {
   if (info.apkUrl.isEmpty || info.sha256.isEmpty) return null;
   debugPrint('ATLAS update: downloading ${info.apkUrl}');
+  final dirPath = await Bridge.filesDirPath();
+  if (dirPath.isEmpty) return null;
+  final file = File('$dirPath/atlas-update.apk');
+  final tmp = File('$dirPath/atlas-update.apk.part');
   try {
+    if (await tmp.exists()) await tmp.delete();
     final client = HttpClient()
       ..connectionTimeout = const Duration(seconds: 30)
       ..idleTimeout = const Duration(seconds: 60)
@@ -47,20 +57,33 @@ Future<String?> downloadApk(UpdateInfo info) async {
       final uri = Uri.parse(info.apkUrl);
       final request = await client.getUrl(uri);
       final response = await request.close();
-      if (response.statusCode < 200 || response.statusCode >= 300) return null;
-      final body = await response.fold<List<int>>(<int>[], (prev, data) {
-        prev.addAll(data);
-        return prev;
-      });
-      debugPrint('ATLAS update: downloaded ${body.length} bytes, expected ${info.size}');
-      if (body.length != info.size) return null;
-      final hex = sha256Hex(body);
+      if (response.statusCode < 200 || response.statusCode >= 300) {
+        return null;
+      }
+      final total = info.size > 0 ? info.size : response.contentLength;
+      final sink = tmp.openWrite();
+      var received = 0;
+      await for (final chunk in response) {
+        sink.add(chunk);
+        received += chunk.length;
+        onProgress?.call(received, total);
+      }
+      await sink.flush();
+      await sink.close();
+      debugPrint('ATLAS update: downloaded $received bytes, expected ${info.size}');
+      if (info.size > 0 && received != info.size) {
+        await tmp.delete().catchError((_) => tmp);
+        return null;
+      }
+      final bytes = await tmp.readAsBytes();
+      final hex = sha256Hex(bytes);
       debugPrint('ATLAS update: sha256=$hex expected=${info.sha256}');
-      if (hex.toLowerCase() != info.sha256.toLowerCase()) return null;
-      final dirPath = await Bridge.filesDirPath();
-      if (dirPath.isEmpty) return null;
-      final file = File('$dirPath/atlas-update.apk');
-      await file.writeAsBytes(body);
+      if (hex.toLowerCase() != info.sha256.toLowerCase()) {
+        await tmp.delete().catchError((_) => tmp);
+        return null;
+      }
+      if (await file.exists()) await file.delete();
+      await tmp.rename(file.path);
       debugPrint('ATLAS update: saved to ${file.path}');
       return file.path;
     } finally {
@@ -68,6 +91,7 @@ Future<String?> downloadApk(UpdateInfo info) async {
     }
   } catch (error) {
     debugPrint('ATLAS update download failed: $error');
+    try { if (await tmp.exists()) await tmp.delete(); } catch (_) {}
     return null;
   }
 }

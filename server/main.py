@@ -18,7 +18,10 @@ from uuid import UUID
 
 import asyncpg
 import httpx
-from fastapi import Depends, FastAPI, Header, HTTPException, Request, Response
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi.security import HTTPBasic, HTTPBasicCredentials
+from fastapi.openapi.docs import get_redoc_html, get_swagger_ui_html
+from fastapi.openapi.utils import get_openapi, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field, model_validator
@@ -291,11 +294,29 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         await app.state.pool.close()
 
 
+security = HTTPBasic()
+DOCS_USER = os.getenv("ATLAS_DOCS_USER", "atlas")
+DOCS_PASSWORD = os.getenv("ATLAS_DOCS_PASSWORD", "atlas-docs-2026")
+
+def _check_docs_auth(credentials: HTTPBasicCredentials = Depends(security)) -> str:
+    if not DOCS_PASSWORD:
+        return "ok"
+    if credentials.username != DOCS_USER or not hmac.compare_digest(credentials.password, DOCS_PASSWORD):
+        raise HTTPException(
+            status_code=401,
+            detail="Unauthorized",
+            headers={"WWW-Authenticate": "Basic realm=AtlasDocs"},
+        )
+    return "ok"
+
 app = FastAPI(
     title="Atlas",
     description="Локальный ассистент: FastAPI + PostgreSQL + Ollama",
     version="0.3.0",
     lifespan=lifespan,
+    docs_url=None,
+    redoc_url=None,
+    openapi_url=None,
 )
 
 app.add_middleware(
@@ -653,6 +674,21 @@ footer code {{ font-family: Consolas, monospace; color: #7a8ba1; }}
 </html>"""
     return HTMLResponse(content=html.encode())
 
+
+
+@app.get("/openapi.json", include_in_schema=False)
+async def openapi(_: str = Depends(_check_docs_auth)):
+    return JSONResponse(get_openapi(title=app.title, version=app.version, routes=app.routes))
+
+
+@app.get("/docs", include_in_schema=False)
+async def docs(_: str = Depends(_check_docs_auth)):
+    return get_swagger_ui_html(openapi_url="/openapi.json", title=app.title + " - Docs")
+
+
+@app.get("/redoc", include_in_schema=False)
+async def redoc(_: str = Depends(_check_docs_auth)):
+    return get_redoc_html(openapi_url="/openapi.json", title=app.title + " - ReDoc")
 
 @app.get("/health")
 async def health(request: Request) -> JSONResponse:

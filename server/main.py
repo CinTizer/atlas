@@ -506,7 +506,7 @@ async def root() -> HTMLResponse:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atlas вЂ” Р»РѕРєР°Р»СЊРЅС‹Р№ РР-Р°РіРµРЅС‚</title>
+<title>Atlas — локальный ИИ-агент</title>
 <style>
 :root {{ --accent: #22d3ee; --accent-soft: #7ee7f4; --text: #eaf0f7; --muted: #8e9aaa; --line: rgba(34, 211, 238, 0.16); --surface: rgba(13, 18, 25, 0.82); }}
 * {{ box-sizing: border-box; }}
@@ -554,7 +554,7 @@ h1 {{ margin: 0; font-size: clamp(38px, 7vw, 58px); letter-spacing: 1px; }}
 .card p {{ margin: 0 0 12px; color: var(--muted); font-size: 14px; line-height: 1.5; }}
 .card ul {{ list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 7px; }}
 .card li {{ font-size: 13.5px; color: #c7d2df; padding-left: 20px; position: relative; }}
-.card li::before {{ content: "вњ“"; position: absolute; left: 0; top: 0; color: var(--accent); font-weight: 700; }}
+.card li::before {{ content: "✓"; position: absolute; left: 0; top: 0; color: var(--accent); font-weight: 700; }}
 .btn {{ display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 14px 18px; border-radius: 12px; background: var(--accent); color: #05121a; font-weight: 700; font-size: 15.5px; text-decoration: none; transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease; box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.45); }}
 .btn span {{ font-family: Consolas, monospace; font-weight: 400; font-size: 12px; opacity: 0.75; }}
 .btn:hover {{ background: var(--accent-soft); transform: translateY(-1px); box-shadow: 0 10px 30px -10px rgba(34, 211, 238, 0.65); }}
@@ -572,7 +572,7 @@ footer code {{ font-family: Consolas, monospace; color: #7a8ba1; }}
       <b>ATLAS</b>
       <small>AI AGENT</small>
     </div>
-    <span class="chip">РЅР° РІР°С€РµРј СЃРµСЂРІРµСЂРµ В· Ollama</span>
+    <span class="chip">на вашем сервере · Ollama</span>
   </header>
 
   <section class="hero">
@@ -590,63 +590,63 @@ footer code {{ font-family: Consolas, monospace; color: #7a8ba1; }}
       </svg>
     </div>
     <h1>Atlas</h1>
-    <p class="lead">Р›РѕРєР°Р»СЊРЅС‹Р№ РР-Р°РіРµРЅС‚, РєРѕС‚РѕСЂС‹Р№ СЂР°Р±РѕС‚Р°РµС‚ РЅР° РІР°С€РµРј СЃРµСЂРІРµСЂРµ. РћС‚РІРµС‡Р°РµС‚ РЅР° СЂСѓСЃСЃРєРѕРј, РїРёС€РµС‚ РєРѕРґ, С‡РёС‚Р°РµС‚ С„РѕС‚Рѕ Рё РІС‹РїРѕР»РЅСЏРµС‚ Р·Р°РґР°С‡Рё РЅР° РєРѕРјРїСЊСЋС‚РµСЂРµ вЂ” С‚РѕР»СЊРєРѕ СЃ РІР°С€РµРіРѕ РїРѕРґС‚РІРµСЂР¶РґРµРЅРёСЏ.</p>
+    <p class="lead">Локальный ИИ-агент, который работает на вашем сервере. Отвечает на русском, пишет код, читает фото и выполняет задачи на компьютере — только с вашего подтверждения.</p>
     <div class="pills">
-      <span class="pill"><i></i>РџРѕС‚РѕРєРѕРІС‹Рµ РѕС‚РІРµС‚С‹</span>
-      <span class="pill"><i></i>Markdown Рё РєРѕРґ</span>
-      <span class="pill"><i></i>Р РµР¶РёРј Р°РіРµРЅС‚Р°</span>
-      <span class="pill"><i></i>РР·РѕР±СЂР°Р¶РµРЅРёСЏ</span>
+      <span class="pill"><i></i>Потоковые ответы</span>
+      <span class="pill"><i></i>Markdown и код</span>
+      <span class="pill"><i></i>Режим агента</span>
+      <span class="pill"><i></i>Изображения</span>
     </div>
   </section>
 
   <section class="cards">
     <article class="card win">
       <div class="card-head">
-        <h2>Р”Р»СЏ Windows</h2>
+        <h2>Для Windows</h2>
         <span class="ver">v{WIN_VERSION}</span>
       </div>
-      <p>РќР°С‚РёРІРЅС‹Р№ РґРµСЃРєС‚РѕРїРЅС‹Р№ РєР»РёРµРЅС‚: С‚С‘РјРЅС‹Р№ HUD, Р°РіРµРЅС‚РЅС‹Р№ СЂРµР¶РёРј Рё СЂР°Р±РѕС‚Р° СЃ С„Р°Р№Р»Р°РјРё.</p>
+      <p>Нативный десктопный клиент: тёмный HUD, агентный режим и работа с файлами.</p>
       <ul>
-        <li>PowerShell, С„Р°Р№Р»С‹ Рё РїР°РїРєРё, СЃРІРµРґРµРЅРёСЏ Рѕ СЃРёСЃС‚РµРјРµ</li>
-        <li>РћРїР°СЃРЅС‹Рµ РґРµР№СЃС‚РІРёСЏ вЂ” С‚РѕР»СЊРєРѕ РїРѕСЃР»Рµ РїРѕРґС‚РІРµСЂР¶РґРµРЅРёСЏ</li>
-        <li>РљРЅРѕРїРєР° В«РЎС‚РѕРїВ», РІС‹Р±РѕСЂ СЂР°Р±РѕС‡РµР№ РїР°РїРєРё, РёСЃС‚РѕСЂРёСЏ РґРёР°Р»РѕРіРѕРІ</li>
-        <li>Р­РєСЃРїРѕСЂС‚ РІ Markdown Рё РІР»РѕР¶РµРЅРёСЏ-РёР·РѕР±СЂР°Р¶РµРЅРёСЏ</li>
+        <li>PowerShell, файлы и папки, сведения о системе</li>
+        <li>Опасные действия — только после подтверждения</li>
+        <li>Кнопка «Стоп», выбор рабочей папки, история диалогов</li>
+        <li>Экспорт в Markdown и вложения-изображения</li>
       </ul>
       {win_button}
     </article>
     <article class="card linux">
       <div class="card-head">
-        <h2>Р”Р»СЏ Linux</h2>
+        <h2>Для Linux</h2>
         <span class="ver">v{LINUX_VERSION}</span>
       </div>
-      <p>РўРѕС‚ Р¶Рµ РЅР°С‚РёРІРЅС‹Р№ РєР»РёРµРЅС‚ РґР»СЏ Linux x86_64: С‚С‘РјРЅС‹Р№ HUD Рё Р°РіРµРЅС‚РЅС‹Р№ СЂРµР¶РёРј СЃ bash.</p>
+      <p>Тот же нативный клиент для Linux x86_64: тёмный HUD и агентный режим с bash.</p>
       <ul>
-        <li>РљРѕРјР°РЅРґС‹ bash, С„Р°Р№Р»С‹ Рё РїР°РїРєРё, СЃРІРµРґРµРЅРёСЏ Рѕ СЃРёСЃС‚РµРјРµ</li>
-        <li>Р”РёР°Р»РѕРіРё РїРѕРґС‚РІРµСЂР¶РґРµРЅРёСЏ Рё РєРЅРѕРїРєР° В«РЎС‚РѕРїВ»</li>
-        <li>РЁСЂРёС„С‚С‹ РІСЃС‚СЂРѕРµРЅС‹ вЂ” РЅРµ РЅСѓР¶РЅС‹ СЃРёСЃС‚РµРјРЅС‹Рµ</li>
-        <li>РђСЂС…РёРІ tar.gz: СЂР°СЃРїР°РєСѓР№С‚Рµ Рё Р·Р°РїСѓСЃС‚РёС‚Рµ <code>./AtlasClient</code></li>
+        <li>Команды bash, файлы и папки, сведения о системе</li>
+        <li>Диалоги подтверждения и кнопка «Стоп»</li>
+        <li>Шрифты встроены — не нужны системные</li>
+        <li>Архив tar.gz: распакуйте и запустите <code>./AtlasClient</code></li>
       </ul>
       {linux_button}
     </article>
     <article class="card">
       <div class="card-head">
-        <h2>Р”Р»СЏ Android</h2>
+        <h2>Для Android</h2>
         <span class="ver">v{APP_VERSION}</span>
       </div>
-      <p>РњРѕР±РёР»СЊРЅС‹Р№ РєР»РёРµРЅС‚ Atlas: РѕС‚РІРµС‚С‹ СЃРµСЂРІРµСЂР°, С„РѕС‚Рѕ Рё РіРѕР»РѕСЃРѕРІРѕР№ РІРІРѕРґ РЅР° С‚РµР»РµС„РѕРЅРµ.</p>
+      <p>Мобильный клиент Atlas: ответы сервера, фото и голосовой ввод на телефоне.</p>
       <ul>
-        <li>Р¤РѕС‚Рѕ РёР· РіР°Р»РµСЂРµРё Рё РєР°РјРµСЂС‹: РґРѕ 4 СЃРЅРёРјРєРѕРІ Рє СЃРѕРѕР±С‰РµРЅРёСЋ</li>
-        <li>РџСЂРµРІСЊСЋ РІ РєРѕРјРїРѕР·РµСЂРµ Рё РІ СЃРѕРѕР±С‰РµРЅРёРё, РїСЂРѕСЃРјРѕС‚СЂ РЅР° РІРµСЃСЊ СЌРєСЂР°РЅ</li>
-        <li>Р“РѕР»РѕСЃРѕРІРѕР№ РІРІРѕРґ, РёСЃС‚РѕСЂРёСЏ РґРёР°Р»РѕРіРѕРІ, РІС‹Р±РѕСЂ РјРѕРґРµР»Рё</li>
-        <li>РђРІС‚РѕРѕР±РЅРѕРІР»РµРЅРёРµ РїСЂРёР»РѕР¶РµРЅРёСЏ</li>
+        <li>Фото из галереи и камеры: до 4 снимков к сообщению</li>
+        <li>Превью в композере и в сообщении, просмотр на весь экран</li>
+        <li>Голосовой ввод, история диалогов, выбор модели</li>
+        <li>Автообновление приложения</li>
       </ul>
       {apk_button}
     </article>
   </section>
 
   <footer>
-    Atlas СЂР°Р±РѕС‚Р°РµС‚ РЅР° РІР°С€РµРј СЃРµСЂРІРµСЂРµ: <code>FastAPI В· Ollama В· PostgreSQL</code><br>
-    Windows Рё Linux вЂ” РІ Р°СЂС…РёРІРµ РІРјРµСЃС‚Рµ СЃ РєРѕРЅС„РёРіСѓСЂР°С†РёРµР№ Рё РёРЅСЃС‚СЂСѓРєС†РёРµР№; Android вЂ” APK СЃ Р°РІС‚РѕРѕР±РЅРѕРІР»РµРЅРёРµРј.
+    Atlas работает на вашем сервере: <code>FastAPI · Ollama · PostgreSQL</code><br>
+    Windows и Linux — в архиве вместе с конфигурацией и инструкцией; Android — APK с автообновлением.
   </footer>
 </div>
 </body>

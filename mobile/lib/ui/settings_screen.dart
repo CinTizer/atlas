@@ -210,7 +210,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (token.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('РќСѓР¶РµРЅ API-С‚РѕРєРµРЅ', style: AtlasText.bodySoft),
+          content: Text('Нужен API-токен', style: AtlasText.bodySoft),
         ),
       );
       return;
@@ -252,7 +252,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   physics: const BouncingScrollPhysics(),
                   children: [
                     const SizedBox(height: 8),
-                    const _SectionLabel('РџРћР”РљР›Р®Р§Р•РќРР•'),
+                    const _SectionLabel('ПОДКЛЮЧЕНРЕ'),
                     const SizedBox(height: 12),
                     GlassPanel(
                       radius: 22,
@@ -260,15 +260,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       child: Column(
                         children: [
                           _Field(
-                            label: 'РЎР•Р Р’Р•Р ',
-                            hint: 'https://вЂ¦ts.net',
+                            label: 'СЕРВЕР',
+                            hint: 'https://…ts.net',
                             controller: _server,
                             keyboardType: TextInputType.url,
                             icon: Icons.public_rounded,
                           ),
                           Divider(height: 1, color: AtlasColors.lineSoft),
                           _Field(
-                            label: 'API-РўРћРљР•Рќ',
+                            label: 'API-ТОКЕН',
                             hint: 'ATLAS_API_TOKEN',
                             controller: _token,
                             obscure: _obscure,
@@ -276,7 +276,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             trailing: IconButton(
                               onPressed: () =>
                                   setState(() => _obscure = !_obscure),
-                              tooltip: _obscure ? 'РџРѕРєР°Р·Р°С‚СЊ' : 'РЎРєСЂС‹С‚СЊ',
+                              tooltip: _obscure ? 'Показать' : 'Скрыть',
                               icon: Icon(
                                 _obscure
                                     ? Icons.visibility_outlined
@@ -288,8 +288,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           ),
                           Divider(height: 1, color: AtlasColors.lineSoft),
                           _Field(
-                            label: 'РњРћР”Р•Р›Р¬',
-                            hint: 'РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ СЃ СЃРµСЂРІРµСЂР°',
+                            label: 'МОДЕЛЬ',
+                            hint: 'по умолчанию с сервера',
                             controller: _model,
                             icon: Icons.memory_rounded,
                           ),
@@ -312,8 +312,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         Expanded(
                           child: Text(
                             _token.text.trim() == kApiToken
-                                ? 'РўРѕРєРµРЅ СѓР¶Рµ РІС€РёС‚ РІ СЃР±РѕСЂРєСѓ вЂ” РјРµРЅСЏС‚СЊ РЅРµ РЅСѓР¶РЅРѕ.'
-                                : 'РўРѕРєРµРЅ С…СЂР°РЅРёС‚СЃСЏ С‚РѕР»СЊРєРѕ РЅР° СЌС‚РѕРј С‚РµР»РµС„РѕРЅРµ.',
+                                ? 'Токен уже вшит в сборку — менять не нужно.'
+                                : 'Токен хранится только на этом телефоне.',
                             style: AtlasText.monoSmall.copyWith(
                               color: _token.text.trim() == kApiToken
                                   ? AtlasColors.mint.withValues(alpha: 0.85)
@@ -327,7 +327,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ),
                     const SizedBox(height: 22),
                     OutlineButton(
-                      label: _checking ? 'РџР РћР’Р•Р РЇР®вЂ¦' : 'РџР РћР’Р•Р РРўР¬ РЎР’РЇР—Р¬',
+                      label: _checking ? 'ПРОВЕРЯЮ…' : 'ПРОВЕРРТЬ СВЯЗЬ',
                       icon: Icons.wifi_tethering_rounded,
                       loading: _checking,
                       onTap: _check,
@@ -424,7 +424,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             Expanded(child: OutlineButton(label: 'ПОЛУЧИТЬ', icon: Icons.download_rounded, onTap: _pullClipboard)),
                           ]),
                           const SizedBox(height: 10),
-                          OutlineButton(label: 'ИНФО О ПК (УДАЛЁННО)', icon: Icons.computer_rounded, onTap: _remoteSysInfo),
+                          OutlineButton(label: 'ИНФО О ПК (УДА˨ННО)', icon: Icons.computer_rounded, onTap: _remoteSysInfo),
                         ],
                       ),
                     ),
@@ -437,7 +437,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         alignment: Alignment.centerLeft,
                       ),
                       child: const Text(
-                        'Р’Р•Р РќРЈРўР¬ Р’РЎРўР РћР•РќРќР«Р• Р—РќРђР§Р•РќРРЇ',
+                        'ВЕРНУТЬ ВСТРОЕННЫЕ ЗНАЧЕНРЯ',
                         style: TextStyle(
                           fontFamily: 'JetBrainsMono',
                           fontSize: 9.5,
@@ -449,7 +449,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     const SizedBox(height: 30),
                     Center(
                       child: Text(
-                        'ATLAS ANDROID В· $kAppVersion',
+                        'ATLAS ANDROID · $kAppVersion',
                         style: AtlasText.monoSmall.copyWith(
                           color: AtlasColors.faint.withValues(alpha: 0.7),
                           letterSpacing: 2,
@@ -467,7 +467,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   MediaQuery.paddingOf(context).bottom + 14,
                 ),
                 child: GradientButton(
-                  label: 'РЎРћРҐР РђРќРРўР¬',
+                  label: 'СОХРАНРТЬ',
                   icon: Icons.check_rounded,
                   onTap: _save,
                 ),
@@ -486,17 +486,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
         children: [
           GlassIconButton(
             icon: Icons.arrow_back_rounded,
-            label: 'РќР°Р·Р°Рґ',
+            label: 'Назад',
             onTap: () => Navigator.pop(context),
           ),
           const SizedBox(width: 14),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('РќРђРЎРўР РћР™РљР', style: AtlasText.label),
+              const Text('НАСТРОЙКР', style: AtlasText.label),
               const SizedBox(height: 3),
               Text(
-                _dirty ? 'РµСЃС‚СЊ РёР·РјРµРЅРµРЅРёСЏ' : 'РІСЃС‘ СЃРѕС…СЂР°РЅРµРЅРѕ',
+                _dirty ? 'есть изменения' : 'всё сохранено',
                 style: AtlasText.monoSmall.copyWith(
                   color: _dirty ? AtlasColors.warn : AtlasColors.faint,
                 ),
@@ -616,20 +616,20 @@ class _HealthCard extends StatelessWidget {
               ),
               const SizedBox(width: 9),
               Text(
-                ok ? 'РЎР•Р Р’Р•Р  Р”РћРЎРўРЈРџР•Рќ' : 'РЎР•Р Р’Р•Р  РћРўР’Р•Р§РђР•Рў, РќРћвЂ¦',
+                ok ? 'СЕРВЕР ДОСТУПЕН' : 'СЕРВЕР ОТВЕЧАЕТ, НО…',
                 style: AtlasText.monoStrong.copyWith(color: color, fontSize: 9.5),
               ),
             ],
           ),
           const SizedBox(height: 10),
-          _line('Р±Р°Р·Р° РґР°РЅРЅС‹С…', health.databaseOk ? 'ok' : 'РѕС€РёР±РєР°',
+          _line('база данных', health.databaseOk ? 'ok' : 'ошибка',
               health.databaseOk),
           const SizedBox(height: 4),
           _line(
-            'РјРѕРґРµР»СЊ',
+            'модель',
             health.model.isEmpty
-                ? 'РЅРµРёР·РІРµСЃС‚РЅР°'
-                : '${health.model} В· ${health.modelReady ? 'РіРѕС‚РѕРІР°' : 'РЅРµ РіРѕС‚РѕРІР°'}',
+                ? 'неизвестна'
+                : '${health.model} · ${health.modelReady ? 'готова' : 'не готова'}',
             health.modelReady && health.model.isNotEmpty,
           ),
           if (health.error != null) ...[

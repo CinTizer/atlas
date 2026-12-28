@@ -10,8 +10,8 @@ class ApiException implements Exception {
   final String message;
   final int? status;
 
-  /// true вЂ” РЅРµ СѓРґР°Р»РѕСЃСЊ СЃРІСЏР·Р°С‚СЊСЃСЏ СЃ СЃРµСЂРІРµСЂРѕРј (СЃРµС‚СЊ/С‚Р°Р№РјР°СѓС‚/TLS),
-  /// false вЂ” СЃРµСЂРІРµСЂ РѕС‚РІРµС‚РёР» РѕС€РёР±РєРѕР№ (РјРѕРґРµР»СЊ, С‚РѕРєРµРЅ, 4xx/5xx).
+  /// true — не удалось связаться с сервером (сеть/таймаут/TLS),
+  /// false — сервер ответил ошибкой (модель, токен, 4xx/5xx).
   final bool network;
 
   @override
@@ -53,28 +53,28 @@ String _detail(String body, int status) {
       message = decoded['detail'] as String;
     }
   } catch (_) {
-    // С‚РµР»Рѕ РЅРµ JSON вЂ” РЅРµ СЃС‚СЂР°С€РЅРѕ
+    // тело не JSON — не страшно
   }
   if (message.isEmpty) message = body.trim();
-  if (message.length > 240) message = '${message.substring(0, 240)}вЂ¦';
+  if (message.length > 240) message = '${message.substring(0, 240)}…';
 
   switch (status) {
     case 401:
-      return message.isEmpty ? 'РќРµРІРµСЂРЅС‹Р№ API-С‚РѕРєРµРЅ' : 'РќРµРІРµСЂРЅС‹Р№ API-С‚РѕРєРµРЅ: $message';
+      return message.isEmpty ? 'Неверный API-токен' : 'Неверный API-токен: $message';
     case 403:
-      return 'Р”РѕСЃС‚СѓРї Р·Р°РїСЂРµС‰С‘РЅ. РџСЂРѕРІРµСЂСЊ С‚РѕРєРµРЅ.';
+      return 'Доступ запрещён. Проверь токен.';
     case 404:
-      return 'РќРµ РЅР°Р№РґРµРЅРѕ. РџСЂРѕРІРµСЂСЊ Р°РґСЂРµСЃ СЃРµСЂРІРµСЂР°.';
+      return 'Не найдено. Проверь адрес сервера.';
     case 422:
-      return 'РЎРµСЂРІРµСЂ РѕС‚РєР»РѕРЅРёР» Р·Р°РїСЂРѕСЃ.';
+      return 'Сервер отклонил запрос.';
   }
   if (status >= 500) {
-    return message.isEmpty ? 'РћС€РёР±РєР° СЃРµСЂРІРµСЂР° ($status)' : 'РћС€РёР±РєР° СЃРµСЂРІРµСЂР°: $message';
+    return message.isEmpty ? 'Ошибка сервера ($status)' : 'Ошибка сервера: $message';
   }
-  return message.isEmpty ? 'РЎРµСЂРІРµСЂ РѕС‚РІРµС‚РёР» $status' : message;
+  return message.isEmpty ? 'Сервер ответил $status' : message;
 }
 
-/// РљР»РёРµРЅС‚ Atlas API. РСЃРїРѕР»СЊР·СѓРµС‚ dart:io, Р±РµР· СЃС‚РѕСЂРѕРЅРЅРёС… РїР°РєРµС‚РѕРІ.
+/// Клиент Atlas API. Рспользует dart:io, без сторонних пакетов.
 class AtlasApi {
   AtlasApi({required String baseUrl, required this.token})
       : baseUrl = normalizeServer(baseUrl);
@@ -113,15 +113,15 @@ class AtlasApi {
       }
       return payload;
     } on SocketException {
-      throw ApiException('РќРµС‚ СЃРІСЏР·Рё СЃ СЃРµСЂРІРµСЂРѕРј. РџСЂРѕРІРµСЂСЊ Р°РґСЂРµСЃ Рё РёРЅС‚РµСЂРЅРµС‚.',
+      throw ApiException('Нет связи с сервером. Проверь адрес и интернет.',
           network: true);
     } on HandshakeException {
-      throw ApiException('РќРµ СѓРґР°Р»РѕСЃСЊ СѓСЃС‚Р°РЅРѕРІРёС‚СЊ Р·Р°С‰РёС‰С‘РЅРЅРѕРµ СЃРѕРµРґРёРЅРµРЅРёРµ (TLS).',
+      throw ApiException('Не удалось установить защищённое соединение (TLS).',
           network: true);
     } on TimeoutException {
-      throw ApiException('РЎРµСЂРІРµСЂ РЅРµ РѕС‚РІРµС‚РёР» РІРѕРІСЂРµРјСЏ.', network: true);
+      throw ApiException('Сервер не ответил вовремя.', network: true);
     } on HttpException catch (error) {
-      throw ApiException('РЎРµС‚РµРІР°СЏ РѕС€РёР±РєР°: ${error.message}', network: true);
+      throw ApiException('Сетевая ошибка: ${error.message}', network: true);
     } finally {
       client.close(force: true);
     }
@@ -138,7 +138,7 @@ class AtlasApi {
     try {
       return jsonDecode(text) as Map<String, dynamic>;
     } on FormatException {
-      throw ApiException('РЎРµСЂРІРµСЂ РІРµСЂРЅСѓР» РЅРµРѕР¶РёРґР°РЅРЅС‹Р№ РѕС‚РІРµС‚.');
+      throw ApiException('Сервер вернул неожиданный ответ.');
     }
   }
 
@@ -165,19 +165,19 @@ class AtlasApi {
         error: (ollama['error'] as String?) ?? (database['error'] as String?),
       );
     } on SocketException {
-      throw ApiException('РЎРµСЂРІРµСЂ РЅРµРґРѕСЃС‚СѓРїРµРЅ. РџСЂРѕРІРµСЂСЊ Р°РґСЂРµСЃ.', network: true);
+      throw ApiException('Сервер недоступен. Проверь адрес.', network: true);
     } on TimeoutException {
-      throw ApiException('РЎРµСЂРІРµСЂ РЅРµ РѕС‚РІРµС‚РёР» РІРѕРІСЂРµРјСЏ.', network: true);
+      throw ApiException('Сервер не ответил вовремя.', network: true);
     } on HttpException catch (error) {
-      throw ApiException('РЎРµС‚РµРІР°СЏ РѕС€РёР±РєР°: ${error.message}', network: true);
+      throw ApiException('Сетевая ошибка: ${error.message}', network: true);
     } on FormatException {
-      throw ApiException('Р­С‚Рѕ РЅРµ Atlas: СЃРµСЂРІРµСЂ РІРµСЂРЅСѓР» РЅРµ JSON.');
+      throw ApiException('Это не Atlas: сервер вернул не JSON.');
     } finally {
       client.close(force: true);
     }
   }
 
-  /// РџСѓР±Р»РёС‡РЅР°СЏ РјРµС‚Р°РґР°РЅРЅС‹Рµ РѕР±РЅРѕРІР»РµРЅРёСЏ: РІРµСЂСЃРёСЏ, СЃСЃС‹Р»РєР° РЅР° APK, sha256, СЂР°Р·РјРµСЂ.
+  /// Публичная метаданные обновления: версия, ссылка на APK, sha256, размер.
   Future<UpdateInfo?> version() async {
     try {
       final data = await _requestJson('GET', '/api/version');
@@ -196,7 +196,7 @@ class AtlasApi {
           .whereType<Map<String, dynamic>>()
           .map((item) => ConversationSummary(
                 id: item['id'] as String,
-                title: (item['title'] as String?) ?? 'Р‘РµР· РЅР°Р·РІР°РЅРёСЏ',
+                title: (item['title'] as String?) ?? 'Без названия',
                 updatedAt: DateTime.tryParse((item['updated_at'] as String?) ?? '')
                         ?.toLocal() ??
                     DateTime.now(),
@@ -204,7 +204,7 @@ class AtlasApi {
               ))
           .toList();
     } on FormatException {
-      throw ApiException('РЎРµСЂРІРµСЂ РІРµСЂРЅСѓР» РЅРµРѕР¶РёРґР°РЅРЅС‹Р№ СЃРїРёСЃРѕРє С‡Р°С‚РѕРІ.');
+      throw ApiException('Сервер вернул неожиданный список чатов.');
     }
   }
 
@@ -233,7 +233,7 @@ class AtlasApi {
     await _requestText('DELETE', '/conversations/$id');
   }
 
-  /// РџРѕС‚РѕРєРѕРІС‹Р№ С‡Р°С‚ С‡РµСЂРµР· SSE. Р’РѕР·РІСЂР°С‰Р°РµС‚ СѓРїСЂР°РІР»РµРЅРёРµ РїРѕСЃР»Рµ `done`.
+  /// Потоковый чат через SSE. Возвращает управление после `done`.
   Future<void> chatStream({
     required String message,
     String? conversationId,
@@ -305,7 +305,7 @@ class AtlasApi {
             onDone((payload['elapsed_ms'] as num?)?.toInt() ?? 0);
           case 'error':
             throw ApiException(
-                (payload['detail'] as String?) ?? 'РњРѕРґРµР»СЊ РІРµСЂРЅСѓР»Р° РѕС€РёР±РєСѓ.');
+                (payload['detail'] as String?) ?? 'Модель вернула ошибку.');
         }
       }
 
@@ -326,12 +326,12 @@ class AtlasApi {
       if (data.isNotEmpty) flush();
     } on SocketException {
       if (cancel?.isCancelled ?? false) throw const CancelledException();
-      throw ApiException('РЎРѕРµРґРёРЅРµРЅРёРµ СЃ СЃРµСЂРІРµСЂРѕРј РїСЂРµСЂРІР°Р»РѕСЃСЊ.', network: true);
+      throw ApiException('Соединение с сервером прервалось.', network: true);
     } on TimeoutException {
-      throw ApiException('РЎРµСЂРІРµСЂ РЅРµ РѕС‚РІРµС‚РёР» РІРѕРІСЂРµРјСЏ.', network: true);
+      throw ApiException('Сервер не ответил вовремя.', network: true);
     } on HttpException catch (error) {
       if (cancel?.isCancelled ?? false) throw const CancelledException();
-      throw ApiException('РЎРµС‚РµРІР°СЏ РѕС€РёР±РєР°: ${error.message}', network: true);
+      throw ApiException('Сетевая ошибка: ${error.message}', network: true);
     } finally {
       client.close(force: true);
       cancel?._client = null;

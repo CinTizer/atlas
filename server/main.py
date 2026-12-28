@@ -63,10 +63,10 @@ def _env_bool(name: str, default: bool) -> bool:
     return raw.strip().lower() not in {"0", "false", "no", "off"}
 
 
-# --- РџСѓР±Р»РёС‡РЅС‹Р№ РґРµРјРѕ-СЂРµР¶РёРј РґР»СЏ СЃР°Р№С‚Р°-РїРѕСЂС‚С„РѕР»РёРѕ -------------------------------
-# /public/chat Рё /public/chat/stream РЅРµ С‚СЂРµР±СѓСЋС‚ Bearer-С‚РѕРєРµРЅР°. Р§С‚РѕР±С‹ СЃРµСЂРІРµСЂ РЅРµ
-# СЃС‚Р°Р» РѕС‚РєСЂС‹С‚С‹Рј РїСЂРѕРєСЃРё Рє Ollama, РІРєР»СЋС‡РµРЅС‹ Р»РёРјРёС‚ Р·Р°РїСЂРѕСЃРѕРІ РЅР° IP, РѕРіСЂР°РЅРёС‡РµРЅРёРµ
-# РґР»РёРЅС‹ СЃРѕРѕР±С‰РµРЅРёСЏ/РёСЃС‚РѕСЂРёРё Рё СЃРµРјР°С„РѕСЂ РЅР° РѕРґРЅРѕРІСЂРµРјРµРЅРЅС‹Рµ РѕС‚РІРµС‚С‹.
+# --- Публичный демо-режим для сайта-портфолио -------------------------------
+# /public/chat и /public/chat/stream не требуют Bearer-токена. Чтобы сервер не
+# стал открытым прокси к Ollama, включены лимит запросов на IP, ограничение
+# длины сообщения/истории и семафор на одновременные ответы.
 PUBLIC_CHAT_ENABLED = _env_bool("ATLAS_PUBLIC_CHAT", True)
 PUBLIC_CHAT_LIMIT = max(1, int(os.getenv("ATLAS_PUBLIC_CHAT_LIMIT", "8")))
 PUBLIC_CHAT_WINDOW = max(30, int(os.getenv("ATLAS_PUBLIC_CHAT_WINDOW", "600")))
@@ -75,27 +75,27 @@ PUBLIC_CHAT_MAX_TOKENS = max(64, int(os.getenv("ATLAS_PUBLIC_CHAT_MAX_TOKENS", "
 PUBLIC_CHAT_CONCURRENCY = max(1, int(os.getenv("ATLAS_PUBLIC_CHAT_CONCURRENCY", "2")))
 PUBLIC_CHAT_HISTORY = max(0, int(os.getenv("ATLAS_PUBLIC_CHAT_HISTORY", "6")))
 PORTFOLIO_CONTEXT = (
-    " Р¤Р°РєС‚С‹ Рѕ СЃР°Р№С‚Рµ Рё РµРіРѕ Р°РІС‚РѕСЂРµ: CinTizer (cintizer, Alexander) вЂ”"
+    " Факты о сайте и его авторе: CinTizer (cintizer, Alexander) —"
     " СЂР°Р·СЂР°Р±РѕС‚С‡РёРє Рё IT-СЌРЅС‚СѓР·РёР°СЃС‚. РћРЅ Р·Р°РЅРёРјР°РµС‚СЃСЏ Arch Linux, Р»РѕРєР°Р»СЊРЅС‹Рј РР,"
-    " Р°РІС‚РѕРјР°С‚РёР·Р°С†РёРµР№ Рё Р±СЌРєРµРЅРґР°РјРё РЅР° Python, FastAPI Рё Docker."
+    " автоматизацией и бэкендами на Python, FastAPI и Docker."
     " Р•РіРѕ РїСЂРѕРµРєС‚С‹: РђС‚Р»Р°СЃ (С‚С‹ СЃР°Рј вЂ” Р»РѕРєР°Р»СЊРЅС‹Р№ РР-Р°СЃСЃРёСЃС‚РµРЅС‚ РЅР° FastAPI,"
-    " Ollama Рё PostgreSQL), J.A.R.V.I.S., GeekMagic Dashboard"
-    " Рё СЂСѓРєРѕРІРѕРґСЃС‚РІРѕ РїРѕ Arch Linux. РЎР°Р№С‚: github.com/CinTizer."
-    " Р’Р°Р¶РЅРѕ: cintizer вЂ” СЌС‚Рѕ С‡РµР»РѕРІРµРє, РЅРёРє СЂР°Р·СЂР°Р±РѕС‚С‡РёРєР° Рё РІР»Р°РґРµР»СЊС†Р° СЃР°Р№С‚Р°,"
-    " Р° РЅРµ РїСЂРѕРґСѓРєС‚, РєРѕРјРїР°РЅРёСЏ РёР»Рё СЃРµСЂРІРёСЃ."
-    " Р•СЃР»Рё СЃРїСЂР°С€РёРІР°СЋС‚ Рѕ cintizer, РѕС‚РІРµС‡Р°Р№ С‚Р°Рє:"
-    " В«CinTizer вЂ” СЌС‚Рѕ Alexander, СЂР°Р·СЂР°Р±РѕС‚С‡РёРє Рё IT-СЌРЅС‚СѓР·РёР°СЃС‚...В»."
-    " РќРµ РІС‹РґСѓРјС‹РІР°Р№ С„Р°РєС‚С‹: РµСЃР»Рё С‡РµРіРѕ-С‚Рѕ РЅРµС‚ РІ СЌС‚РёС… С„Р°РєС‚Р°С…,"
-    " С‡РµСЃС‚РЅРѕ СЃРєР°Р¶Рё, С‡С‚Рѕ РЅРµ Р·РЅР°РµС€СЊ."
+    " Ollama и PostgreSQL), J.A.R.V.I.S., GeekMagic Dashboard"
+    " и руководство по Arch Linux. Сайт: github.com/CinTizer."
+    " Важно: cintizer — это человек, ник разработчика и владельца сайта,"
+    " а не продукт, компания или сервис."
+    " Если спрашивают о cintizer, отвечай так:"
+    " «CinTizer — это Alexander, разработчик и IT-энтузиаст...»."
+    " Не выдумывай факты: если чего-то нет в этих фактах,"
+    " честно скажи, что не знаешь."
 )
 PUBLIC_SYSTEM_PROMPT = (
     SYSTEM_PROMPT
     + PORTFOLIO_CONTEXT
-    + " РЎРµР№С‡Р°СЃ С‚С‹ РѕС‚РІРµС‡Р°РµС€СЊ РІ РїСѓР±Р»РёС‡РЅРѕРј РґРµРјРѕ-РІРёРґР¶РµС‚Рµ:"
-    " РґРµСЂР¶Рё РѕС‚РІРµС‚С‹ РєРѕРјРїР°РєС‚РЅС‹РјРё, РґРѕ С‚СЂС‘С…-С‡РµС‚С‹СЂС‘С… РїСЂРµРґР»РѕР¶РµРЅРёР№."
+    + " Сейчас ты отвечаешь в публичном демо-виджете:"
+    " держи ответы компактными, до трёх-четырёх предложений."
 )
 
-# CORS: РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ СЂР°Р·СЂРµС€Р°РµРј GitHub Pages Р°РІС‚РѕСЂР° Рё Р»РѕРєР°Р»СЊРЅСѓСЋ СЂР°Р·СЂР°Р±РѕС‚РєСѓ.
+# CORS: по умолчанию разрешаем GitHub Pages автора и локальную разработку.
 CORS_ORIGINS = [
     origin.strip()
     for origin in os.getenv(
@@ -122,9 +122,9 @@ class ChatRequest(BaseModel):
     @model_validator(mode="after")
     def _check(self) -> "ChatRequest":
         if not (self.message or "").strip() and not (self.images or []):
-            raise ValueError("РќСѓР¶РЅРѕ СѓРєР°Р·Р°С‚СЊ message РёР»Рё images")
+            raise ValueError("Нужно указать message или images")
         if not (self.message or "").strip() and self.images:
-            self.message = "Р¤РѕС‚Рѕ"
+            self.message = "Фото"
         return self
 
 
@@ -150,9 +150,9 @@ class PublicChatRequest(BaseModel):
     @model_validator(mode="after")
     def _check(self) -> "PublicChatRequest":
         if not (self.message or "").strip() and not (self.images or []):
-            raise ValueError("РќСѓР¶РЅРѕ СѓРєР°Р·Р°С‚СЊ message РёР»Рё images")
+            raise ValueError("Нужно указать message или images")
         if not (self.message or "").strip() and self.images:
-            self.message = "Р¤РѕС‚Рѕ"
+            self.message = "Фото"
         return self
 
 
@@ -183,7 +183,7 @@ class ConversationDetail(ConversationSummary):
 
 
 async def require_token(authorization: str | None = Header(default=None)) -> None:
-    """РџСЂРѕРІРµСЂСЏРµС‚ Bearer-С‚РѕРєРµРЅ, РµСЃР»Рё ATLAS_API_TOKEN Р·Р°РґР°РЅ."""
+    """Проверяет Bearer-токен, если ATLAS_API_TOKEN задан."""
     if not API_TOKEN:
         return
     expected = f"Bearer {API_TOKEN}"
@@ -196,7 +196,7 @@ async def require_token(authorization: str | None = Header(default=None)) -> Non
 
 
 async def connect_db() -> asyncpg.Pool:
-    """РџРѕРґРєР»СЋС‡Р°РµС‚СЃСЏ Рє PostgreSQL СЃ СЂРµС‚СЂР°СЏРјРё Рё СЃРѕР·РґР°С‘С‚/РѕР±РЅРѕРІР»СЏРµС‚ СЃС…РµРјСѓ."""
+    """Подключается к PostgreSQL с ретраями и создаёт/обновляет схему."""
     last_error: Exception | None = None
     for attempt in range(1, 31):
         try:
@@ -206,7 +206,7 @@ async def connect_db() -> asyncpg.Pool:
                     """
                     CREATE TABLE IF NOT EXISTS conversations (
                         id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-                        title TEXT NOT NULL DEFAULT 'РќРѕРІС‹Р№ С‡Р°С‚',
+                        title TEXT NOT NULL DEFAULT 'Новый чат',
                         created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
                         updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
                     )
@@ -293,7 +293,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 app = FastAPI(
     title="Atlas",
-    description="Р›РѕРєР°Р»СЊРЅС‹Р№ Р°СЃСЃРёСЃС‚РµРЅС‚: FastAPI + PostgreSQL + Ollama",
+    description="Локальный ассистент: FastAPI + PostgreSQL + Ollama",
     version="0.3.0",
     lifespan=lifespan,
 )
@@ -311,12 +311,12 @@ app.add_middleware(
 
 
 def _client_ip(request: Request) -> str:
-    """IP РєР»РёРµРЅС‚Р° РґР»СЏ Р»РёРјРёС‚Р°.
+    """IP клиента для лимита.
 
-    Tailscale Funnel РѕС‚РґР°С‘С‚ СЂРµР°Р»СЊРЅС‹Р№ Р°РґСЂРµСЃ РєР»РёРµРЅС‚Р° РєР°Рє Р°РґСЂРµСЃ TCP-СЃРѕРµРґРёРЅРµРЅРёСЏ,
-    РїРѕСЌС‚РѕРјСѓ РІ РїРµСЂРІСѓСЋ РѕС‡РµСЂРµРґСЊ РёСЃРїРѕР»СЊР·СѓРµРј РµРіРѕ. X-Forwarded-For С‡РёС‚Р°РµРј С‚РѕР»СЊРєРѕ
-    РґР»СЏ Р»РѕРєР°Р»СЊРЅРѕРіРѕ reverse-proxy (loopback), РїСЂРёС‡С‘Рј Р±РµСЂС‘Рј РїРѕСЃР»РµРґРЅРёР№ С…РѕРї вЂ”
-    РµРіРѕ РґРѕР±Р°РІР»СЏРµС‚ РґРѕРІРµСЂРµРЅРЅС‹Р№ РїСЂРѕРєСЃРё, Р° РЅРµ РєР»РёРµРЅС‚.
+    Tailscale Funnel отдаёт реальный адрес клиента как адрес TCP-соединения,
+    поэтому в первую очередь используем его. X-Forwarded-For читаем только
+    для локального reverse-proxy (loopback), причём берём последний хоп —
+    его добавляет доверенный прокси, а не клиент.
     """
     host = request.client.host if request.client else ""
     if host in {"127.0.0.1", "::1"}:
@@ -341,7 +341,7 @@ async def _check_public_rate(request: Request) -> str:
             retry_after = max(1, int(PUBLIC_CHAT_WINDOW - (now - hits[0])) + 1)
             raise HTTPException(
                 status_code=429,
-                detail=f"РЎР»РёС€РєРѕРј РјРЅРѕРіРѕ Р·Р°РїСЂРѕСЃРѕРІ. РџРѕРїСЂРѕР±СѓР№С‚Рµ С‡РµСЂРµР· {retry_after} СЃ.",
+                detail=f"Слишком много запросов. Попробуйте через {retry_after} с.",
                 headers={"Retry-After": str(retry_after)},
             )
         hits.append(now)
@@ -373,7 +373,7 @@ async def ensure_conversation(
         return conversation_id
 
     clean = " ".join(first_message.split())
-    title = (clean[:60] + "вЂ¦") if len(clean) > 60 else (clean or "РќРѕРІС‹Р№ С‡Р°С‚")
+    title = (clean[:60] + "…") if len(clean) > 60 else (clean or "Новый чат")
     new_id = await conn.fetchval(
         "INSERT INTO conversations (title) VALUES ($1) RETURNING id", title
     )
@@ -426,14 +426,14 @@ def build_messages(history: list[dict[str, str]], system: str | None) -> list[di
 
 
 def strip_image_data(img: str) -> str:
-    """РЈР±РёСЂР°РµС‚ data:image/...;base64 РїСЂРµС„РёРєСЃ, РµСЃР»Рё РѕРЅ РµСЃС‚СЊ (Ollama Р¶РґС‘С‚ С‡РёСЃС‚С‹Р№ base64)."""
+    """Убирает data:image/...;base64 префикс, если он есть (Ollama ждёт чистый base64)."""
     if img.startswith("data:image") and "," in img:
         return img.split(",", 1)[1]
     return img
 
 
 def ollama_error_detail(status_code: int, body: str) -> str:
-    """РџРѕРЅСЏС‚РЅРѕРµ РѕРїРёСЃР°РЅРёРµ РѕС€РёР±РєРё Ollama (Р±РµР· СЃС‹СЂРѕРіРѕ JSON, РµСЃР»Рё СЌС‚Рѕ РІРѕР·РјРѕР¶РЅРѕ)."""
+    """Понятное описание ошибки Ollama (без сырого JSON, если это возможно)."""
     text = body[:500]
     try:
         parsed = json.loads(body)
@@ -444,14 +444,14 @@ def ollama_error_detail(status_code: int, body: str) -> str:
     low = text.lower()
     if "does not support multimodal" in low or "multimodal" in low:
         return (
-            "Р’С‹Р±СЂР°РЅРЅР°СЏ РјРѕРґРµР»СЊ РЅРµ РїРѕРґРґРµСЂР¶РёРІР°РµС‚ РёР·РѕР±СЂР°Р¶РµРЅРёСЏ. "
-            "РћС‚РїСЂР°РІСЊС‚Рµ С‚РµРєСЃС‚ РёР»Рё СѓРєР°Р¶РёС‚Рµ РјРѕРґРµР»СЊ СЃРѕ Р·СЂРµРЅРёРµРј."
+            "Выбранная модель не поддерживает изображения. "
+            "Отправьте текст или укажите модель со зрением."
         )
     return f"Ollama error {status_code}: {text}"
 
 
 def attach_images(messages: list[dict[str, Any]], images: list[str]) -> None:
-    """РџСЂРёРІСЏР·С‹РІР°РµС‚ РёР·РѕР±СЂР°Р¶РµРЅРёСЏ Рє РїРѕСЃР»РµРґРЅРµРјСѓ СЃРѕРѕР±С‰РµРЅРёСЋ (Ollama СЌС‚РѕРіРѕ РѕРєСЂСѓР¶РµРЅРёСЏ РёРіРЅРѕСЂРёСЂСѓРµС‚ top-level images)."""
+    """Привязывает изображения к последнему сообщению (Ollama этого окружения игнорирует top-level images)."""
     if not images:
         return
     imgs = [strip_image_data(i) for i in images]
@@ -468,7 +468,7 @@ def sse(event: str, data: dict[str, Any]) -> str:
 
 @app.get("/", response_class=HTMLResponse)
 async def root() -> HTMLResponse:
-    """РџСѓР±Р»РёС‡РЅР°СЏ СЃС‚СЂР°РЅРёС†Р°: СЃРєР°С‡РёРІР°РЅРёРµ РєР»РёРµРЅС‚РѕРІ Atlas (Windows / Linux / Android)."""
+    """Публичная страница: скачивание клиентов Atlas (Windows / Linux / Android)."""
     apk_ready = bool(APK_SLUG) and os.path.isfile(APK_PATH)
     win_ready = bool(WIN_SLUG) and os.path.isfile(WIN_PATH)
     linux_ready = bool(LINUX_SLUG) and os.path.isfile(LINUX_PATH)
@@ -478,28 +478,28 @@ async def root() -> HTMLResponse:
         f"/download/{LINUX_SLUG}/AtlasClient-linux-x64.tar.gz" if linux_ready else "#"
     )
     apk_size = (
-        f"{os.path.getsize(APK_PATH) / (1024 * 1024):.1f} РњР‘" if apk_ready else ""
+        f"{os.path.getsize(APK_PATH) / (1024 * 1024):.1f} МБ" if apk_ready else ""
     )
     win_size = (
-        f"{os.path.getsize(WIN_PATH) / (1024 * 1024):.1f} РњР‘" if win_ready else ""
+        f"{os.path.getsize(WIN_PATH) / (1024 * 1024):.1f} МБ" if win_ready else ""
     )
     linux_size = (
-        f"{os.path.getsize(LINUX_PATH) / (1024 * 1024):.1f} РњР‘" if linux_ready else ""
+        f"{os.path.getsize(LINUX_PATH) / (1024 * 1024):.1f} МБ" if linux_ready else ""
     )
     win_button = (
-        f'<a class="btn" href="{win_href}">РЎРєР°С‡Р°С‚СЊ РґР»СЏ Windows <span>{win_size}</span></a>'
+        f'<a class="btn" href="{win_href}">Скачать для Windows <span>{win_size}</span></a>'
         if win_ready
-        else '<span class="btn btn-off">РЎР±РѕСЂРєР° СЃРєРѕСЂРѕ РїРѕСЏРІРёС‚СЃСЏ</span>'
+        else '<span class="btn btn-off">Сборка скоро появится</span>'
     )
     linux_button = (
-        f'<a class="btn btn-linux" href="{linux_href}">РЎРєР°С‡Р°С‚СЊ РґР»СЏ Linux <span>{linux_size}</span></a>'
+        f'<a class="btn btn-linux" href="{linux_href}">Скачать для Linux <span>{linux_size}</span></a>'
         if linux_ready
-        else '<span class="btn btn-off">РЎР±РѕСЂРєР° СЃРєРѕСЂРѕ РїРѕСЏРІРёС‚СЃСЏ</span>'
+        else '<span class="btn btn-off">Сборка скоро появится</span>'
     )
     apk_button = (
-        f'<a class="btn btn-android" href="{href}">РЎРєР°С‡Р°С‚СЊ APK <span>{apk_size}</span></a>'
+        f'<a class="btn btn-android" href="{href}">Скачать APK <span>{apk_size}</span></a>'
         if apk_ready
-        else '<span class="btn btn-off">РЎР±РѕСЂРєР° СЃРєРѕСЂРѕ РїРѕСЏРІРёС‚СЃСЏ</span>'
+        else '<span class="btn btn-off">Сборка скоро появится</span>'
     )
     html = f"""<!DOCTYPE html>
 <html lang="ru">
@@ -698,9 +698,9 @@ async def health(request: Request) -> JSONResponse:
 
 @app.get("/api/version", include_in_schema=False)
 async def app_version(request: Request) -> JSONResponse:
-    """РџСѓР±Р»РёС‡РЅР°СЏ РёРЅС„РѕСЂРјР°С†РёСЏ РґР»СЏ Р°РІС‚РѕР·Р°РїСѓСЃРєР° РѕР±РЅРѕРІР»РµРЅРёСЏ APK.
+    """Публичная информация для автозапуска обновления APK.
 
-    РџРѕР·РІРѕР»СЏРµС‚ РїСЂРёР»РѕР¶РµРЅРёСЋ СЃСЂР°РІРЅРёС‚СЊ СЃРІРѕСЋ РІРµСЂСЃРёСЋ Рё СЃРєР°С‡Р°С‚СЊ РЅРѕРІС‹Р№ APK.
+    Позволяет приложению сравнить свою версию и скачать новый APK.
     """
     if not APK_SLUG or not os.path.isfile(APK_PATH):
         raise HTTPException(status_code=404, detail="APK is not built yet")
@@ -821,10 +821,10 @@ async def list_pairings(
     authorization: str | None = Header(default=None),
     _: None = Depends(require_token),
 ) -> list[dict]:
-    """РЎРїРёСЃРѕРє РїР°СЂ, РІ РєРѕС‚РѕСЂС‹С… СѓС‡Р°СЃС‚РІСѓРµС‚ С‚РµРєСѓС‰РёР№ С‚РѕРєРµРЅ."""
+    """Список пар, в которых участвует текущий токен."""
     my_token = _token_from_request(authorization)
     if my_token is None:
-        raise HTTPException(status_code=401, detail="РўРѕРєРµРЅ РЅРµ РЅР°Р№РґРµРЅ")
+        raise HTTPException(status_code=401, detail="Токен не найден")
     async with request.app.state.pool.acquire() as conn:
         rows = await conn.fetch(
             "SELECT * FROM pairings WHERE device1=$1 OR device2=$1 ORDER BY created_at",
@@ -833,9 +833,9 @@ async def list_pairings(
     out = []
     for row in rows:
         if row["device1"] == my_token:
-            other = row["name2"] or "РЈСЃС‚СЂРѕР№СЃС‚РІРѕ"
+            other = row["name2"] or "Устройство"
         else:
-            other = row["name1"] or "РЈСЃС‚СЂРѕР№СЃС‚РІРѕ"
+            other = row["name1"] or "Устройство"
         out.append({"id": str(row["id"]), "with": other, "code": row["code"]})
     return out
 
@@ -849,11 +849,11 @@ async def delete_pairing(
 ) -> Response:
     my_token = _token_from_request(authorization)
     if my_token is None:
-        raise HTTPException(status_code=401, detail="РўРѕРєРµРЅ РЅРµ РЅР°Р№РґРµРЅ")
+        raise HTTPException(status_code=401, detail="Токен не найден")
     async with request.app.state.pool.acquire() as conn:
         row = await conn.fetchrow("SELECT * FROM pairings WHERE id=$1", pairing_id)
         if row is None or (row["device1"] != my_token and row["device2"] != my_token):
-            raise HTTPException(status_code=404, detail="РџР°СЂР° РЅРµ РЅР°Р№РґРµРЅР°")
+            raise HTTPException(status_code=404, detail="Пара не найдена")
         await conn.execute("DELETE FROM pairings WHERE id=$1", pairing_id)
     return Response(status_code=204)
 
@@ -1053,8 +1053,8 @@ async def delete_conversation(
 
 @app.post("/chat", response_model=ChatResponse, dependencies=[Depends(require_token)])
 async def chat(payload: ChatRequest, request: Request) -> ChatResponse:
-    # Р¤РѕС‚Рѕ СЂР°СЃРїРѕР·РЅР°С‘С‚ С‚РѕР»СЊРєРѕ РјРѕРґРµР»СЊ СЃРѕ Р·СЂРµРЅРёРµРј, РїРѕСЌС‚РѕРјСѓ РїСЂРё РЅР°Р»РёС‡РёРё images РѕРЅР°
-    # РІР°Р¶РЅРµРµ РІС‹Р±СЂР°РЅРЅРѕР№ РїРѕР»СЊР·РѕРІР°С‚РµР»РµРј С‚РµРєСЃС‚РѕРІРѕР№ РјРѕРґРµР»Рё.
+    # Фото распознаёт только модель со зрением, поэтому при наличии images она
+    # важнее выбранной пользователем текстовой модели.
     model = OLLAMA_VISION_MODEL if payload.images else (payload.model or OLLAMA_MODEL)
     system = payload.system if payload.system is not None else SYSTEM_PROMPT
 
@@ -1112,8 +1112,8 @@ async def chat(payload: ChatRequest, request: Request) -> ChatResponse:
 
 @app.post("/chat/stream", dependencies=[Depends(require_token)])
 async def chat_stream(payload: ChatRequest, request: Request) -> StreamingResponse:
-    # Р¤РѕС‚Рѕ СЂР°СЃРїРѕР·РЅР°С‘С‚ С‚РѕР»СЊРєРѕ РјРѕРґРµР»СЊ СЃРѕ Р·СЂРµРЅРёРµРј, РїРѕСЌС‚РѕРјСѓ РїСЂРё РЅР°Р»РёС‡РёРё images РѕРЅР°
-    # РІР°Р¶РЅРµРµ РІС‹Р±СЂР°РЅРЅРѕР№ РїРѕР»СЊР·РѕРІР°С‚РµР»РµРј С‚РµРєСЃС‚РѕРІРѕР№ РјРѕРґРµР»Рё.
+    # Фото распознаёт только модель со зрением, поэтому при наличии images она
+    # важнее выбранной пользователем текстовой модели.
     model = OLLAMA_VISION_MODEL if payload.images else (payload.model or OLLAMA_MODEL)
     system = payload.system if payload.system is not None else SYSTEM_PROMPT
 
@@ -1214,7 +1214,7 @@ async def chat_stream(payload: ChatRequest, request: Request) -> StreamingRespon
 
 @app.post("/public/chat", response_model=PublicChatResponse)
 async def public_chat(payload: PublicChatRequest, request: Request) -> PublicChatResponse:
-    """РџСѓР±Р»РёС‡РЅС‹Р№ РґРµРјРѕ-С‡Р°С‚ Р±РµР· С‚РѕРєРµРЅР° (РґР»СЏ СЃР°Р№С‚Р°-РїРѕСЂС‚С„РѕР»РёРѕ). Р‘РµР· РёСЃС‚РѕСЂРёРё РІ Р‘Р”."""
+    """Публичный демо-чат без токена (для сайта-портфолио). Без истории в БД."""
     await _check_public_rate(request)
     model = OLLAMA_VISION_MODEL if payload.images else OLLAMA_MODEL
     started = time.perf_counter()
@@ -1264,7 +1264,7 @@ async def public_chat(payload: PublicChatRequest, request: Request) -> PublicCha
 async def public_chat_stream(
     payload: PublicChatRequest, request: Request
 ) -> StreamingResponse:
-    """РџСѓР±Р»РёС‡РЅС‹Р№ SSE-СЃС‚СЂРёРј Р±РµР· С‚РѕРєРµРЅР°. Р›РёРјРёС‚С‹ С‚Рµ Р¶Рµ, С‡С‚Рѕ Сѓ /public/chat."""
+    """Публичный SSE-стрим без токена. Лимиты те же, что у /public/chat."""
     await _check_public_rate(request)
     model = OLLAMA_VISION_MODEL if payload.images else OLLAMA_MODEL
     http = request.app.state.http
@@ -1351,7 +1351,7 @@ async def public_chat_stream(
     include_in_schema=False,
 )
 async def download_apk(slug: str) -> FileResponse:
-    # Р’ APK РІС€РёС‚ API-С‚РѕРєРµРЅ, РїРѕСЌС‚РѕРјСѓ СЃСЃС‹Р»РєР° РґРѕР»Р¶РЅР° Р±С‹С‚СЊ РЅРµРїСѓР±Р»РёС‡РЅРѕР№.
+    # В APK вшит API-токен, поэтому ссылка должна быть непубличной.
     if not APK_SLUG or not hmac.compare_digest(slug, APK_SLUG):
         raise HTTPException(status_code=404, detail="Not found")
     if not os.path.isfile(APK_PATH):
@@ -1370,7 +1370,7 @@ async def download_apk(slug: str) -> FileResponse:
     include_in_schema=False,
 )
 async def download_windows_client(slug: str) -> FileResponse:
-    # Р’ Р°СЂС…РёРІ РІС…РѕРґРёС‚ РєРѕРЅС„РёРі СЃ API-С‚РѕРєРµРЅРѕРј, РїРѕСЌС‚РѕРјСѓ СЃСЃС‹Р»РєР° СЃРѕ slug (РєР°Рє Сѓ APK).
+    # В архив входит конфиг с API-токеном, поэтому ссылка со slug (как у APK).
     if not WIN_SLUG or not hmac.compare_digest(slug, WIN_SLUG):
         raise HTTPException(status_code=404, detail="Not found")
     if not os.path.isfile(WIN_PATH):
@@ -1389,7 +1389,7 @@ async def download_windows_client(slug: str) -> FileResponse:
     include_in_schema=False,
 )
 async def download_linux_client(slug: str) -> FileResponse:
-    # Р’ Р°СЂС…РёРІ РІС…РѕРґРёС‚ РєРѕРЅС„РёРі СЃ API-С‚РѕРєРµРЅРѕРј, РїРѕСЌС‚РѕРјСѓ СЃСЃС‹Р»РєР° СЃРѕ slug (РєР°Рє Сѓ APK Рё Windows).
+    # В архив входит конфиг с API-токеном, поэтому ссылка со slug (как у APK и Windows).
     if not LINUX_SLUG or not hmac.compare_digest(slug, LINUX_SLUG):
         raise HTTPException(status_code=404, detail="Not found")
     if not os.path.isfile(LINUX_PATH):

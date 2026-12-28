@@ -276,16 +276,16 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
       if (source == ImageSource.camera) {
         final shot = await picker.pickImage(
           source: ImageSource.camera,
-          maxWidth: 1600,
-          maxHeight: 1600,
-          imageQuality: 82,
+          maxWidth: 1024,
+          maxHeight: 1024,
+          imageQuality: 72,
         );
         picked = shot == null ? const [] : [shot];
       } else {
         picked = await picker.pickMultiImage(
-          maxWidth: 1600,
-          maxHeight: 1600,
-          imageQuality: 82,
+          maxWidth: 1024,
+          maxHeight: 1024,
+          imageQuality: 72,
         );
       }
       if (picked.isEmpty) return;
